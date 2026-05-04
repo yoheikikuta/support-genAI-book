@@ -1,0 +1,8 @@
+[doc]
+name = "support-genAI-book-errata"
+bundle = "https://data1.fullyjustified.net/tlextras-2022.0r0.tar"
+
+[[output]]
+name = "errata"
+type = "pdf"
+inputs = ["errata.tex"]

@@ -1,0 +1,305 @@
+\documentclass[10pt,a4paper,landscape]{article}
+
+\usepackage[top=8mm,bottom=10mm,left=12mm,right=12mm]{geometry}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\usepackage{amsmath,amssymb}
+\usepackage[table]{xcolor}
+\usepackage{array,longtable,booktabs}
+\usepackage{xurl}
+\usepackage[colorlinks=true,urlcolor=black,linkcolor=black]{hyperref}
+
+\setmainfont{Hiragino Mincho ProN}
+\setCJKmainfont{Hiragino Mincho ProN}
+\newfontfamily\codefont{Menlo}
+
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.18}
+\pagestyle{plain}
+
+\definecolor{headergray}{HTML}{EEF3F8}
+\definecolor{rulegray}{HTML}{D0D7DE}
+\arrayrulecolor{rulegray}
+
+\newcommand{\code}[1]{{\codefont\footnotesize #1}}
+\newcommand{\bs}{\textbackslash{}}
+\newcommand{\profile}[2]{\href{#1}{#2}}
+\newcommand{\errataheader}{%
+  \rowcolor{headergray}
+  \textbf{ページ} & \textbf{誤} & \textbf{正} & \textbf{修正対応} & \textbf{コメント} \\
+  \hline
+}
+\newenvironment{erratatable}{%
+  \small
+  \begin{longtable}{|>{\centering\arraybackslash}p{0.07\linewidth}|>{\raggedright\arraybackslash}p{0.25\linewidth}|>{\raggedright\arraybackslash}p{0.25\linewidth}|>{\centering\arraybackslash}p{0.08\linewidth}|>{\raggedright\arraybackslash}p{0.26\linewidth}|}
+  \hline
+  \errataheader
+  \endfirsthead
+  \hline
+  \errataheader
+  \endhead
+}{%
+  \end{longtable}
+}
+
+\begin{document}
+
+{\LARGE\bfseries 原論文から解き明かす生成AI 正誤表}
+
+\vspace{0.4em}
+
+ページ数は紙書籍のものです。
+数が多いので、理解の妨げになる誤りとそれ以外の誤りを分けて掲載しています。
+
+\section*{理解の妨げになる誤り}
+
+\begin{erratatable}
+76 &
+実装上は複雑なことはなく、数式で書けば以下のようになる。 &
+数式で書けば以下のようになる（同じ特徴量から作っているので $Q,K,V \in \mathbb{R}^{n \times d_{\text{model}}}$ となることに注意）。 &
+第3刷 &
+これは厳密には誤りではないですが、前節と記号が同じで違うものを扱っていて混乱をきたすものです。\profile{https://x.com/phys_yoshiki}{@phys\_yoshiki} さんありがとうございます。 \\
+\hline
+83 &
+{\scriptsize $W_{1} \in \mathbb{R}^{d_{\text{model}} \times d_{\text{ff}}}, W_{2} \in \mathbb{R}^{d_{\text{ff}} \times d_{\text{model}}}$} &
+{\scriptsize $W_{1} \in \mathbb{R}^{d_{\text{ff}} \times d_{\text{model}}}, W_{2} \in \mathbb{R}^{d_{\text{model}} \times d_{\text{ff}}}$} &
+第3刷 &
+\profile{https://x.com/phys_yoshiki}{@phys\_yoshiki} さんありがとうございます。 \\
+\hline
+112 &
+{\scriptsize $\mathrm{Attend}(\{\boldsymbol{h}\}, S) = \left(a(\boldsymbol{h}_i, S_i)\right)_{i \in \{i, \dots, n\}}$} &
+{\scriptsize $\mathrm{Attend}(\{\boldsymbol{h}\}, S) = \left(a(\boldsymbol{h}_i, S_i)\right)_{i \in \{1, \dots, n\}}$} &
+第3刷 &
+\profile{https://x.com/phys_yoshiki}{@phys\_yoshiki} さんありがとうございます。 \\
+\hline
+\end{erratatable}
+
+\section*{それ以外の誤り}
+
+\begin{erratatable}
+16 &
+それゆえに論文という体で出されているにも関わらず &
+それゆえに論文という体で出されているにもかかわらず &
+第3刷 &
+逆説の意味なので関わらずだと不適切なので修正です。\profile{https://x.com/phys_yoshiki}{@phys\_yoshiki} さんありがとうございます。 \\
+\hline
+16 &
+\url{https://arxiv.org/abs/1803.11175/v2} &
+\url{https://arxiv.org/abs/1803.11175v2} &
+第3刷 &
+バージョン番号は / なしで付与する必要があります。\profile{https://x.com/phys_yoshiki}{@phys\_yoshiki} さんありがとうございます。 \\
+\hline
+26 &
+フーリエ変換 &
+Fourier変換 &
+第3刷 &
+図2.1中の表記で、本書では人物名は英語表記しています。\profile{https://x.com/phys_yoshiki}{@phys\_yoshiki} さんありがとうございます。 \\
+\hline
+36 &
+I love reproducibility &
+I Love Reproducibility（これに合わせて表 2.3 の love と reproducibility の頭文字の l,r は全て大文字になります） &
+第3刷 &
+筆者が手元で試しているトークナイザーでは頭文字を大文字にしないとサブワードの例が再現されないためです。 \\
+\hline
+36 &
+\code{b'\bs x49', b'\bs x20', b'\bs x6c', ...} &
+\code{b'\bs x49', b'\bs x20', b'\bs x4c', ...} &
+第3刷 &
+1 つ上の修正に合わせた修正になります。 \\
+\hline
+36 &
+I, ␣love, ␣reproduc, ibility &
+I, ␣Love, ␣Reprodu, cibility &
+第3刷 &
+筆者が手元で試しているトークナイザーの分割はこの結果を返します。 \\
+\hline
+52 &
+前に空白のあるなしにかかわらず &
+前に空白のあるなしに関わらず &
+第3刷 &
+関係なくの意味なのでそれに合わせた修正です。 \\
+\hline
+56 &
+データがMarkov過程に基づいているにも関わらず &
+データがMarkov過程に基づいているにもかかわらず &
+第3刷 &
+逆説の意味なので関わらずだと不適切なので修正です。 \\
+\hline
+58 &
+ユニグラム言語モデル $Q \in \mathcal{Q}_{\mathrm{1-gram}}$ &
+ユニグラム言語モデル $Q \in \mathcal{Q}_{\text{1-gram}}$ &
+第3刷 &
+本書では \code{\bs mathcal\{Q\}\_\{\bs text\{1-gram\}\}} で統一しています。\profile{https://x.com/phys_yoshiki}{@phys\_yoshiki} さんありがとうございます。 \\
+\hline
+68 &
+線型結合 &
+線形結合 &
+第3刷 &
+本書では線形で統一しています。他にも表記揺れしているところがありますが線形で読み替えてください。\profile{https://x.com/phys_yoshiki}{@phys\_yoshiki} さんありがとうございます。 \\
+\hline
+70 &
+迷えば、破れる &
+迷えば、敗れる &
+N/A &
+図3.4中の表記が間違えているので修正です。 \\
+\hline
+72 &
+レーベンシュタイン距離 &
+Levenshtein 距離 &
+第3刷 &
+図3.6中の表記で、本書では人物名は英語表記しています。\profile{https://x.com/phys_yoshiki}{@phys\_yoshiki} さんありがとうございます。 \\
+\hline
+72 &
+query は &
+クエリーは &
+第3刷 &
+図3.6のキャプションで、本書ではクエリーとカタカナで統一しています。\profile{https://x.com/phys_yoshiki}{@phys\_yoshiki} さんありがとうございます。 \\
+\hline
+73 &
+$(i = 1, \dots n)$ &
+$(i = 1, \dots, n)$ &
+第3刷 &
+式(3.10)の上で、カンマ漏れです。\profile{https://x.com/phys_yoshiki}{@phys\_yoshiki} さんありがとうございます。 \\
+\hline
+76 &
+迷えば、破れる &
+迷えば、敗れる &
+N/A &
+図3.9中の表記が間違えているので修正です。 \\
+\hline
+76 &
+{\scriptsize $\mathrm{Concatenate}(\mathrm{head}_1, \cdots, \mathrm{head}_H) W^{\mathrm{out}}$} &
+{\scriptsize $\mathrm{Concatenate}(\mathrm{head}_1, \dots, \mathrm{head}_H) W^{\mathrm{out}}$} &
+第3刷 &
+本書では \code{\bs dots} に統一しています。他にも表記揺れしているところがありますが \code{\bs dots} で読み替えてください。\profile{https://x.com/phys_yoshiki}{@phys\_yoshiki} さんありがとうございます。 \\
+\hline
+76 &
+$(i = 1, \dots H)$ &
+$(i = 1, \dots, H)$ &
+第3刷 &
+式(3.14)の下で、カンマ漏れです。\profile{https://x.com/phys_yoshiki}{@phys\_yoshiki} さんありがとうございます。 \\
+\hline
+85 &
+迷えば、破れる &
+迷えば、敗れる &
+N/A &
+図3.15中の表記が間違えているので修正です。 \\
+\hline
+101 &
+ブルームフィルター &
+Bloomフィルター &
+第3刷 &
+本書では人物名は英語表記しています。\profile{https://x.com/phys_yoshiki}{@phys\_yoshiki} さんありがとうございます。 \\
+\hline
+111 &
+i番目のトークンが前層のどのトークンと接続するかのインデックス &
+$i$番目のトークンが前層のどのトークンと接続するかのインデックス &
+第3刷 &
+$i$ の表記は数式中なのでイタリック体です。\profile{https://x.com/phys_yoshiki}{@phys\_yoshiki} さんありがとうございます。 \\
+\hline
+133 &
+$(\Delta W_{\mathrm{FT}})$ をこのように定義) &
+$(\Delta W_{\mathrm{FT}}$ をこのように定義) &
+N/A &
+不要な括弧閉じです。 \\
+\hline
+138 &
+属性で対象者を選ぶのは法的に禁止されているので、 &
+属性で対象者を選ぶのは法的に禁止されているので、For what (中略) 原論文では主張している。 &
+N/A &
+p.138 の最後で文章が切れて p.139 の最初が字下げされて段落になっていますが、ここは文章が繋がっています。 \\
+\hline
+140 &
+N/A &
+これは最大化する対象であることに注意されたい。 &
+第3刷 &
+式(4.20)の直後に追加です。これは厳密には誤りではないですが、最小化する損失関数と最大化する目的関数で同じ記号を使っていて混乱をきたすので注意書きを追加しました。\profile{https://x.com/himkt}{@himkt} さんありがとうございます。 \\
+\hline
+160 &
+フーリエ変換 &
+Fourier変換 &
+第3刷 &
+本書では人物名は英語表記しています。\profile{https://x.com/phys_yoshiki}{@phys\_yoshiki} さんありがとうございます。 \\
+\hline
+165 &
+例えば \url{https://www.youtube.com/watch?v=cHRdyed4-yc} 参照するとよい。 &
+例えば \url{https://www.youtube.com/watch?v=cHRdyed4-yc} を参照するとよい。 &
+第3刷 &
+脚注の 42) です。 \\
+\hline
+166 &
+{\scriptsize $\mathcal{N}\!\Bigl(x;\,\mu_{\theta,i} \bigl(x_1,1\bigr),\,\sigma_1^{2}\Bigr)\,dx$} &
+{\scriptsize $\mathcal{N}\!\Bigl(x;\,\mu_{\theta,i} \bigl(\boldsymbol{x}_1,1\bigr),\,\sigma_1^{2}\Bigr)\,dx$} &
+第2刷 &
+正しくは $\boldsymbol{x}_1$ は太字です。 \\
+\hline
+167 &
+$t$ は 1 から T までの &
+$t$ は $1$ から $T$ までの &
+第2刷 &
+$T$ の表記は数式なのでイタリック体です。\profile{https://x.com/phys_yoshiki}{@phys\_yoshiki} さんありがとうございます。 \\
+\hline
+179 &
+{\scriptsize $\theta_{\text{EMA}} = \alpha \times \theta_{\text{EMA}} + (1 - \alpha) \times \theta_{\text{current}}$} &
+{\scriptsize $\theta_{\text{EMA}} = \alpha \theta_{\text{EMA}} + (1 - \alpha) \theta_{\text{current}}$} &
+第3刷 &
+脚注の 63) です。本書ではスカラーの積には $\times$ を使いません。 \\
+\hline
+180 &
+\url{https://arxiv.org/abs/2302.09057} &
+\url{https://arxiv.org/abs/2302.09057v1} &
+第3刷 &
+バージョン番号の付け忘れです。 \\
+\hline
+200 &
+リンゴの予測確率がほぼ0\%だったにも関わらず &
+リンゴの予測確率がほぼ0\%だったにもかかわらず &
+第3刷 &
+逆説の意味なので関わらずだと不適切なので修正です。 \\
+\hline
+219 &
+同様に、学習時演算量の場合は以下で表せる。 &
+この結果に $C = 6NBS$ を適用することで、学習時演算量の関係式を以下で表せる。 &
+第3刷 &
+論理展開が不明瞭な点の修正です。 \\
+\hline
+219 &
+ここで、$C = 6NB$ である。 &
+（この文を削除） &
+第3刷 &
+1 つ上の修正により不要となります。 \\
+\hline
+239 &
+$\mathcal{L}_{\text{aux}}$ &
+$L_{\text{aux}}$ &
+第3刷 &
+本書では損失に $\mathcal{L}$ を使いません。 \\
+\hline
+240 &
+\url{https://arxiv.org/abs/2404.19737} &
+\url{https://arxiv.org/abs/2404.19737v1} &
+第3刷 &
+バージョン番号の付け忘れです。 \\
+\hline
+241 &
+$\mathcal{L}_{k, \mathrm{MTP}}$ &
+$L_{k, \mathrm{MTP}}$ &
+第3刷 &
+本書では損失に $\mathcal{L}$ を使いません。 \\
+\hline
+242 &
+{\scriptsize $\mathcal{L}_{\mathrm{MTP}} = \frac{\lambda}{D} \sum_{k=1}^{D} \mathcal{L}_{k, \mathrm{MTP}}$} &
+{\scriptsize $L_{\mathrm{MTP}} = \frac{\lambda}{D} \sum_{k=1}^{D} L_{k, \mathrm{MTP}}$} &
+第3刷 &
+本書では損失に $\mathcal{L}$ を使いません。 \\
+\hline
+276 &
+アインシュタイン方程式 &
+Einstein方程式 &
+第3刷 &
+脚注29)の表記で、本書では人物名は英語表記しています。 \\
+\hline
+\end{erratatable}
+
+\end{document}

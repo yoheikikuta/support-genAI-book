@@ -17,5 +17,7 @@ GitHub の数式のレンダリングの問題で見た目が少し分かりに�
 [errata.md](./errata.md) に随時追加していきます。  
 .md では GitHub の数式のレンダリングの問題があるので、同様の内容で [errata.pdf](./errata.pdf) も準備しています。
 
+LaTeX ソースは [src/errata.tex](./src/errata.tex) です。PDF は `make pdf` で生成できます。LaTeX 環境の詳細は [TEX_ENV.md](./TEX_ENV.md) を参照してください。
+
 ## このレポジトリへのコントリビュートに関して
 [CONTRIBUTING.md](./CONTRIBUTING.md) をご確認ください。
