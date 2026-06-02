@@ -73,6 +73,22 @@
 第3刷 &
 \profile{https://x.com/phys_yoshiki}{@phys\_yoshiki} さんありがとうございます。 \\
 \hline
+158 &
+{\scriptsize $\begin{aligned}
+\lim_{dt \to 0} \frac{1}{dt} \int_{-\infty}^{\infty} &dy\, u(t,y;t+dt,z) \\
+&{}\times(z-y) = b(t,z) \quad \text{(5.9)} \\
+\lim_{dt \to 0} \frac{1}{dt} \int_{-\infty}^{\infty} &dy\, u(t,y;t+dt,z) \\
+&{}\times(z-y)^2 = a(t,z) \quad \text{(5.10)}
+\end{aligned}$} &
+{\scriptsize $\begin{aligned}
+\lim_{dt \to 0} \frac{1}{dt} \int_{-\infty}^{\infty} &dy\, u(t,z;t+dt,y) \\
+&{}\times(y-z) = b(t,z) \quad \text{(5.9)} \\
+\lim_{dt \to 0} \frac{1}{dt} \int_{-\infty}^{\infty} &dy\, u(t,z;t+dt,y) \\
+&{}\times(y-z)^2 = a(t,z) \quad \text{(5.10)}
+\end{aligned}$} &
+N/A &
+\profile{https://github.com/mtanakakumw}{@mtanakakumw} さんありがとうございます。 \\
+\hline
 \end{erratatable}
 
 \section*{それ以外の誤り}
@@ -215,6 +231,75 @@ N/A &
 これは最大化する対象であることに注意されたい。 &
 第3刷 &
 式(4.20)の直後に追加です。これは厳密には誤りではないですが、最小化する損失関数と最大化する目的関数で同じ記号を使っていて混乱をきたすので注意書きを追加しました。\profile{https://x.com/himkt}{@himkt} さんありがとうございます。 \\
+\hline
+157 &
+{\scriptsize $\begin{aligned}
+P_{\ell n}(r,t)
+  &= \sum_m P_{\ell m}(r,t-dt) P_{mn}(t-dt,t) \\
+  &= \sum_m \left(P_{\ell m}(r,t)
+     - dt \frac{\partial P_{\ell m}(r,t)}{\partial t}\right. \\
+  &\qquad \left.{}+ \mathcal{O}(dt^2)\right) P_{mn}(t-dt,t) \\
+  &= P_{\ell m}(r,t)
+     - dt \left(\frac{\partial P_{\ell m}(r,t)}{\partial t}\right. \\
+  &\qquad {}+ P_{\ell n}(r,t) p_n(t) \\
+  &\qquad \left.{}- \sum_{m \ne n} P_{\ell m}(r,t) p_m(t)
+     \Lambda_{mn}(t)\right) + \mathcal{O}(dt^2)
+\end{aligned}$} &
+{\scriptsize $\begin{aligned}
+P_{\ell n}(r,t)
+  &= \sum_m P_{\ell m}(r,t-dt) \\
+  &\qquad {}\times P_{mn}(t-dt,t) \\
+  &= P_{\ell n}(r,t-dt) P_{nn}(t-dt,t) \\
+  &\qquad {}+ \sum_{m \ne n} P_{\ell m}(r,t-dt) \\
+  &\qquad\qquad {}\times P_{mn}(t-dt,t) \\
+  &= P_{\ell n}(r,t-dt) \left[1-p_n(t-dt)dt\right] \\
+  &\qquad {}+ \sum_{m \ne n} P_{\ell m}(r,t-dt)
+  \\
+  &\qquad\qquad {}\times p_m(t-dt) \Lambda_{mn}(t-dt)dt \\
+  &\qquad {}+ \mathcal{O}(dt^2) \\
+  &= P_{\ell n}(r,t-dt)
+     - dt \Bigl(p_n(t-dt) P_{\ell n}(r,t-dt) \\
+  &\qquad {}- \sum_{m \ne n} P_{\ell m}(r,t-dt) \\
+  &\qquad\qquad {}\times p_m(t-dt) \Lambda_{mn}(t-dt)\Bigr) \\
+  &\qquad {}+ \mathcal{O}(dt^2)
+\end{aligned}$} &
+N/A &
+この式変形の方がより straightforward でした。\profile{https://github.com/mtanakakumw}{@mtanakakumw} さんありがとうございます。 \\
+\hline
+158 &
+{\scriptsize $\begin{aligned}
+P_{\ell n}(r,t)
+  &= \sum_m P_{\ell m}(r,r+dr) P_{mn}(r+dr,t) \\
+  &= \left(1-p_\ell(r)dr+\mathcal{O}(dr^2)\right) \\
+  &\qquad {}\times \left(P_{\ell n}(r,t)
+     + \frac{\partial P_{\ell n}(r,t)}{\partial r}dr\right) \\
+  &\qquad {}+ \sum_{m \ne n} p_\ell(r) \Lambda_{\ell m}dr
+     P_{mn}(r,t) \\
+  &\qquad {}+ \mathcal{O}(dr^2) \\
+  &= P_{\ell n}(r,t)
+     + dr \Bigl(\frac{\partial P_{\ell n}(r,t)}{\partial r}
+     - p_\ell(r) P_{\ell n}(r,t) \\
+  &\qquad {}+ p_\ell(r) \sum_{m \ne n} \Lambda_{\ell m}
+     P_{mn}(r,t)\Bigr) \\
+  &\qquad {}+ \mathcal{O}(dr^2)
+\end{aligned}$} &
+{\scriptsize $\begin{aligned}
+P_{\ell n}(r,t)
+  &= \sum_m P_{\ell m}(r,r+dr) P_{mn}(r+dr,t) \\
+  &= P_{\ell\ell}(r,r+dr) P_{\ell n}(r+dr,t) \\
+  &\qquad {}+ \sum_{m \ne \ell} P_{\ell m}(r,r+dr) P_{mn}(r+dr,t) \\
+  &= \left[1-p_\ell(r)dr\right] P_{\ell n}(r+dr,t) \\
+  &\qquad {}+ \sum_{m \ne \ell} p_\ell(r) \Lambda_{\ell m}(r)dr
+     P_{mn}(r+dr,t) \\
+  &\qquad {}+ \mathcal{O}(dr^2) \\
+  &= P_{\ell n}(r+dr,t)
+     - dr \Bigl(p_\ell(r) P_{\ell n}(r+dr,t) \\
+  &\qquad {}- \sum_{m \ne \ell} p_\ell(r) \Lambda_{\ell m}(r)
+     P_{mn}(r+dr,t)\Bigr) \\
+  &\qquad {}+ \mathcal{O}(dr^2)
+\end{aligned}$} &
+N/A &
+この式変形の方がより straightforward でした。\profile{https://github.com/mtanakakumw}{@mtanakakumw} さんありがとうございます。 \\
 \hline
 160 &
 フーリエ変換 &
