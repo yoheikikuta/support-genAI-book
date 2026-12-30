@@ -1,6 +1,6 @@
 \documentclass[10pt,a4paper,landscape]{article}
 
-\usepackage[top=8mm,bottom=10mm,left=12mm,right=12mm]{geometry}
+\usepackage[top=8mm,bottom=10mm,left=12mm,right=12mm,footskip=5mm]{geometry}
 \usepackage{fontspec}
 \usepackage{xeCJK}
 \usepackage{amsmath,amssymb}
@@ -73,6 +73,12 @@
 第3刷 &
 \profile{https://x.com/phys_yoshiki}{@phys\_yoshiki} さんありがとうございます。 \\
 \hline
+155 &
+図5.6 逆拡散過程の $\mathbf{x}_{T-1}$ から $\mathbf{x}_{T}$ の方向に矢印が向いている &
+矢印の向きが逆 &
+N/A &
+矢印の向きが逆で $\mathbf{x}_{T}$ から $\mathbf{x}_{T-1}$ の方向に矢印が向いているのが正しいです。 \\
+\hline
 158 &
 {\scriptsize $\begin{aligned}
 \lim_{dt \to 0} \frac{1}{dt} \int_{-\infty}^{\infty} &dy\, u(t,y;t+dt,z) \\
@@ -134,16 +140,16 @@ $\mathbf{x}_t,\mathbf{x}_0$ のみのため、このように書いた方が適�
 171 &
 {\scriptsize 図5.13 CIFAR-10で学習した拡散モデルを用いて画像を生成する際に、
 左端を $\mathbf{x}_0$、右端を $\mathbf{x}_T$ として途中のタイムステップの画像を表示した結果。} &
-{\scriptsize 図5.13 CIFAR-10で学習した拡散モデルを用いて画像を段階的に生成した結果。
-左端が $\mathbf{x}_0$、右端が $\mathbf{x}_T$ で、各タイムステップにおいて
-$t=0$ 時点での推定画像を式(5.25)に学習したノイズを適用することで
+{\scriptsize 図5.13 式(5.25)を $x_0$ について解くことで得られる $x_0$ の推定量
 $(\mathbf{x}_t-\sqrt{1-\bar{\alpha}_t}\,\mathbf{\varepsilon}_{\theta})/
-\sqrt{\bar{\alpha}_t}$ として作成し、その推移を示している。} &
+\sqrt{\bar{\alpha}_t}$ の推移を、左端（$t=T$）から右端（$t=0$）に向けて示した結果。
+CIFAR-10を使った結果であり、生成プロセスの終盤（$t=0$ 付近）になるほど元のデータ分布に近い画像が得られることが分かる。} &
 N/A &
 \profile{https://github.com/mtanakakumw}{@mtanakakumw} さんありがとうございます。 \\
 \hline
 \end{erratatable}
 
+\newpage
 \section*{それ以外の誤り}
 
 \begin{erratatable}
@@ -431,6 +437,12 @@ $L_{k, \mathrm{MTP}}$ &
 {\scriptsize $L_{\mathrm{MTP}} = \frac{\lambda}{D} \sum_{k=1}^{D} L_{k, \mathrm{MTP}}$} &
 第3刷 &
 本書では損失に $\mathcal{L}$ を使いません。 \\
+\hline
+271 &
+時間感覚 &
+時間間隔 &
+N/A &
+脚注13)です。 \\
 \hline
 276 &
 アインシュタイン方程式 &
