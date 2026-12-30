@@ -89,6 +89,59 @@
 N/A &
 \profile{https://github.com/mtanakakumw}{@mtanakakumw} さんありがとうございます。 \\
 \hline
+164 &
+{\scriptsize $\begin{aligned}
+&= \frac{1}{Z}\exp\Bigl(-\frac{1}{2\beta_t} \\
+&\qquad {}\times
+  (\mathbf{x}_t-\sqrt{1-\beta_t}\,\mathbf{x}_{t-1})^2\Bigr) \\
+&\quad {}\times \exp\Bigl(\frac{1}{2(1-\bar{\alpha}_{t-1})} \\
+&\qquad {}\times
+  (\mathbf{x}_{t-1}-\sqrt{\bar{\alpha}_{t-1}}\,\mathbf{x}_0)^2\Bigr) \\
+&\quad {}\times \exp\Bigl(-\frac{1}{2(1-\bar{\alpha}_t)} \\
+&\qquad {}\times
+  (\mathbf{x}_t-\sqrt{\bar{\alpha}_t}\,\mathbf{x}_0)^2\Bigr)
+\end{aligned}$} &
+{\scriptsize $\begin{aligned}
+&= \frac{1}{Z}\exp\Bigl(-\frac{1}{2\beta_t} \\
+&\qquad {}\times
+  (\mathbf{x}_t-\sqrt{1-\beta_t}\,\mathbf{x}_{t-1})^2\Bigr) \\
+&\quad {}\times \exp\Bigl(-\frac{1}{2(1-\bar{\alpha}_{t-1})} \\
+&\qquad {}\times
+  (\mathbf{x}_{t-1}-\sqrt{\bar{\alpha}_{t-1}}\,\mathbf{x}_0)^2\Bigr) \\
+&\quad {}\times \exp\Bigl(\frac{1}{2(1-\bar{\alpha}_t)} \\
+&\qquad {}\times
+  (\mathbf{x}_t-\sqrt{\bar{\alpha}_t}\,\mathbf{x}_0)^2\Bigr)
+\end{aligned}$} &
+N/A &
+\profile{https://github.com/mtanakakumw}{@mtanakakumw} さんありがとうございます。 \\
+\hline
+164 &
+{\scriptsize $-\frac{1}{2}Ax^2+Bx
+= -\frac{A}{2}\left(x+\frac{B}{A}\right)^2+(\text{const})$} &
+{\scriptsize $-\frac{1}{2}Ax^2+Bx
+= -\frac{A}{2}\left(x-\frac{B}{A}\right)^2+(\text{const})$} &
+N/A &
+\profile{https://github.com/mtanakakumw}{@mtanakakumw} さんありがとうございます。 \\
+\hline
+165 &
+{\scriptsize $L_{t-1}=\mathbb{E}_{q(\mathbf{x}_{0:T})}[\cdots]$} &
+{\scriptsize $L_{t-1}=\mathbb{E}_{q(\mathbf{x}_0,\mathbf{x}_t)}[\cdots]$} &
+N/A &
+式(5.30)でこの表記でも誤りではありませんが、変数が
+$\mathbf{x}_t,\mathbf{x}_0$ のみのため、このように書いた方が適切です。
+\profile{https://github.com/mtanakakumw}{@mtanakakumw} さんありがとうございます。 \\
+\hline
+171 &
+{\scriptsize 図5.13 CIFAR-10で学習した拡散モデルを用いて画像を生成する際に、
+左端を $\mathbf{x}_0$、右端を $\mathbf{x}_T$ として途中のタイムステップの画像を表示した結果。} &
+{\scriptsize 図5.13 CIFAR-10で学習した拡散モデルを用いて画像を段階的に生成した結果。
+左端が $\mathbf{x}_0$、右端が $\mathbf{x}_T$ で、各タイムステップにおいて
+$t=0$ 時点での推定画像を式(5.25)に学習したノイズを適用することで
+$(\mathbf{x}_t-\sqrt{1-\bar{\alpha}_t}\,\mathbf{\varepsilon}_{\theta})/
+\sqrt{\bar{\alpha}_t}$ として作成し、その推移を示している。} &
+N/A &
+\profile{https://github.com/mtanakakumw}{@mtanakakumw} さんありがとうございます。 \\
+\hline
 \end{erratatable}
 
 \section*{それ以外の誤り}
