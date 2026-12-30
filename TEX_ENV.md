@@ -70,14 +70,13 @@ earlier edits may have been made only on `main`.
 
 Force a fresh build with `-B`. A checkout or merge can give the old PDF
 the same timestamp as the edited source, causing `make pdf` to skip it.
-The build overwrites a file that `main` already tracks under `build/`.
-After verifying the copy, restore that intermediate file from the index
-so the update affects only the root PDF.
+Both branches ignore `build/`. Compare the intermediate PDF with the
+copy at the repository root, then leave the intermediate file in place.
+Only the root PDF is tracked.
 
 ```sh
 make -B pdf
 cmp build/errata/errata.pdf errata.pdf
-git restore --worktree -- build/errata/errata.pdf
 ```
 
 Open the root PDF and compare the entries with `errata.md`. Check formulas,
@@ -87,7 +86,7 @@ resolve any PDF conflict, then review the merge and commit it.
 ```sh
 git add -- src/errata.tex errata.pdf
 git diff --cached --check
-git diff --cached --exit-code main -- errata.md build/errata/errata.pdf
+git diff --cached --exit-code main -- errata.md
 git diff --cached --stat
 git diff --cached -- src/errata.tex
 git commit -m "Update errata PDF with latest corrections"
@@ -107,14 +106,14 @@ git commit -m "Update errata PDF"
 ```
 
 Merge this PDF-only commit back into `tex-env` to keep it up to date
-without rewriting published history. The Markdown and both PDF paths
-must match, and the first count below (commits unique to `main`) must
-be zero.
+without rewriting published history. The Markdown and the root PDF
+must match across branches. The first count below (commits unique to
+`main`) must be zero.
 
 ```sh
 git switch tex-env
 git merge --no-edit main
-git diff --exit-code main tex-env -- errata.md errata.pdf build/errata/errata.pdf
+git diff --exit-code main tex-env -- errata.md errata.pdf
 git rev-list --left-right --count main...tex-env
 git diff --name-status main tex-env
 ```
