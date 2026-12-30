@@ -539,7 +539,7 @@ Image-Text Contrastive（ITC）損失に関わる部分だけをかいつまん�
 
 まず、この論文の Figure 1 から引用した提案手法の全体図は以下のもので、これの Image-Text Contrastive Loss の部分が理解したい対象である。
 
-![](/figure/exercise-6-6-8.png)
+![](/figure/exercise-6-8.png)
 
 画像のエンコーダーとテキストのエンコーダーの両方に存在する [CLS] トークンの出力を取り出し、これらを特徴量空間で似た特徴量とするようにエンコーダーを学習することを目的とした損失である。
 
